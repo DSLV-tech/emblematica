@@ -101,7 +101,7 @@ export default function AdminView({ onClose }: AdminViewProps) {
                 </div>
                 <div className="flex-1">
                     <h1 className="font-display text-xl font-semibold text-anthracite">Admin Dashboard</h1>
-                    <p className="font-sans text-xs text-anthracite/50">Gestione contenuti Emblematica</p>
+                    <p className="font-sans text-xs text-anthracite/70">Gestione contenuti Emblematica</p>
                 </div>
                 <button
                     onClick={onClose}
@@ -124,7 +124,7 @@ export default function AdminView({ onClose }: AdminViewProps) {
                         onClick={() => setTab(t.key as AdminTab)}
                         className={`flex items-center gap-2 px-6 py-3 font-sans text-sm font-semibold border-b-2 transition-colors ${tab === t.key
                             ? 'border-gold text-gold'
-                            : 'border-transparent text-anthracite/50 hover:text-anthracite'
+                            : 'border-transparent text-anthracite/70 hover:text-anthracite'
                             }`}
                     >
                         <t.icon size={16} /> {t.label}
@@ -173,8 +173,8 @@ export default function AdminView({ onClose }: AdminViewProps) {
                         <div className="w-16 h-16 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-4">
                             <svg className="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                         </div>
-                        <h2 className="font-serif text-xl font-bold text-anthracite mb-2">Elimina Locale</h2>
-                        <p className="font-sans text-sm text-anthracite/60 mb-6">Questa azione è irreversibile. Sei sicuro?</p>
+                        <h2 className="font-serif text-xl font-semibold text-anthracite mb-2">Elimina Locale</h2>
+                        <p className="font-sans text-sm text-anthracite/70 mb-6">Questa azione è irreversibile. Sei sicuro?</p>
                         <div className="flex gap-3">
                             <button onClick={() => setDeleteConfirm(null)} className="flex-1 py-3 rounded-2xl border border-anthracite/20 font-sans text-sm font-semibold text-anthracite hover:bg-anthracite/5 transition-colors">Annulla</button>
                             <button onClick={() => handleDeleteLocale(deleteConfirm)} disabled={deleting} className="flex-1 py-3 rounded-2xl bg-red-500 hover:bg-red-600 font-sans text-sm font-semibold text-white transition-colors disabled:opacity-60">
@@ -200,12 +200,12 @@ function LocaliTab({ locales, loading, onNew, onEdit, onDelete }: {
         <div className="p-4 sm:p-6 max-w-5xl mx-auto">
             <div className="flex items-center justify-between mb-6">
                 <div>
-                    <h2 className="font-serif text-xl sm:text-2xl font-bold text-anthracite">Locali sulla mappa</h2>
-                    <p className="font-sans text-sm text-anthracite/50 mt-0.5">{locales.length} locali in totale</p>
+                    <h2 className="font-serif text-xl sm:text-2xl font-semibold text-anthracite">Locali sulla mappa</h2>
+                    <p className="font-sans text-sm text-anthracite/70 mt-0.5">{locales.length} locali in totale</p>
                 </div>
                 <button
                     onClick={onNew}
-                    className="flex items-center gap-2 px-4 sm:px-5 py-3 rounded-2xl bg-gold text-ink font-sans font-bold text-sm shadow-lg hover:bg-gold-dark transition-colors"
+                    className="flex items-center gap-2 px-4 sm:px-5 py-3 rounded-2xl bg-gold text-ink font-sans font-semibold text-sm shadow-lg hover:bg-gold-dark transition-colors"
                 >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" /></svg>
                     <span className="hidden sm:inline">Aggiungi Locale</span>
@@ -228,14 +228,14 @@ function LocaliTab({ locales, loading, onNew, onEdit, onDelete }: {
                             <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-2">
                                     <CategoryIcon category={locale.category} size={16} className="text-gold-dark" />
-                                    <p className="font-serif text-base font-bold text-anthracite truncate">{locale.name}</p>
+                                    <p className="font-serif text-base font-semibold text-anthracite truncate">{locale.name}</p>
                                     {locale.protected && <span className="text-xs bg-gold/15 text-gold-dark px-2 py-0.5 rounded-full font-sans font-semibold hidden sm:inline">Protetto</span>}
                                 </div>
-                                <p className="font-sans text-xs text-anthracite/50 truncate mt-0.5">{locale.address}</p>
+                                <p className="font-sans text-xs text-anthracite/70 truncate mt-0.5">{locale.address}</p>
                             </div>
                             {/* Founded year */}
                             {locale.founded_year && (
-                                <span className="font-sans text-xs text-anthracite/40 hidden md:block flex-shrink-0">{locale.founded_year}</span>
+                                <span className="font-sans text-xs text-anthracite/70 hidden md:block flex-shrink-0">{locale.founded_year}</span>
                             )}
                             {/* Actions */}
                             <div className="flex items-center gap-2 flex-shrink-0">
@@ -267,8 +267,8 @@ function BlogTab({ title, setTitle, content, setContent, image, setImage, publis
     return (
         <div className="p-4 sm:p-6 max-w-3xl mx-auto space-y-6">
             <div>
-                <h2 className="font-serif text-2xl font-bold text-anthracite">Nuovo Post Blog</h2>
-                <p className="font-sans text-sm text-anthracite/50 mt-0.5">Scrivi e pubblica un articolo sulla piattaforma</p>
+                <h2 className="font-serif text-2xl font-semibold text-anthracite">Nuovo Post Blog</h2>
+                <p className="font-sans text-sm text-anthracite/70 mt-0.5">Scrivi e pubblica un articolo sulla piattaforma</p>
             </div>
 
             <div className="bg-card rounded-3xl p-6 border border-anthracite/[0.07] space-y-5">
@@ -277,7 +277,7 @@ function BlogTab({ title, setTitle, content, setContent, image, setImage, publis
                         value={title}
                         onChange={e => setTitle(e.target.value)}
                         placeholder="Es. La storia segreta delle farmacie catalane"
-                        className="w-full px-4 py-3 rounded-xl border border-anthracite/15 font-serif text-lg text-anthracite focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all"
+                        className="w-full px-4 py-3 rounded-xl border border-anthracite/15 font-serif text-lg text-anthracite focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-[color,background-color,border-color,opacity,transform]"
                     />
                 </Field>
 
@@ -295,7 +295,7 @@ function BlogTab({ title, setTitle, content, setContent, image, setImage, publis
                         onChange={e => setContent(e.target.value)}
                         rows={14}
                         placeholder="Scrivi il tuo articolo qui. Usa paragrafi separati da una riga vuota."
-                        className="w-full px-4 py-3 rounded-xl border border-anthracite/15 font-sans text-sm text-anthracite leading-relaxed focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all resize-none"
+                        className="w-full px-4 py-3 rounded-xl border border-anthracite/15 font-sans text-sm text-anthracite leading-relaxed focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-[color,background-color,border-color,opacity,transform] resize-none"
                     />
                 </Field>
 
@@ -322,7 +322,7 @@ function BlogTab({ title, setTitle, content, setContent, image, setImage, publis
                     <button
                         onClick={onSave}
                         disabled={saving || !title.trim() || !content.trim()}
-                        className="px-6 py-3 rounded-2xl bg-anthracite hover:bg-anthracite-light text-cream font-sans font-bold text-sm transition-colors disabled:opacity-50 flex items-center gap-2"
+                        className="px-6 py-3 rounded-2xl bg-anthracite hover:bg-anthracite-light text-cream font-sans font-semibold text-sm transition-colors disabled:opacity-50 flex items-center gap-2"
                     >
                         {saving && <div className="w-4 h-4 border-2 border-cream/50 border-t-cream rounded-full animate-spin" />}
                         {saving ? 'Salvataggio…' : 'Salva Post'}
@@ -359,7 +359,7 @@ function LocaleFormModal({ initial, onSave, onClose, saving }: {
                 onClick={e => e.stopPropagation()}
             >
                 <div className="sticky top-0 bg-cream/95 backdrop-blur-sm flex items-center justify-between px-5 sm:px-8 py-4 sm:py-5 border-b border-anthracite/10 z-10">
-                    <h2 className="font-serif text-xl font-bold text-anthracite">
+                    <h2 className="font-serif text-xl font-semibold text-anthracite">
                         {initial ? `Modifica: ${initial.name}` : 'Nuovo Locale'}
                     </h2>
                     <button onClick={onClose} className="w-8 h-8 rounded-full bg-anthracite/10 hover:bg-anthracite/20 flex items-center justify-center transition-colors">
@@ -445,7 +445,7 @@ function LocaleFormModal({ initial, onSave, onClose, saving }: {
                         <button
                             type="submit"
                             disabled={saving}
-                            className="flex-1 py-4 rounded-2xl bg-gold hover:bg-gold-dark text-ink font-sans font-bold text-sm shadow-lg transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+                            className="flex-1 py-4 rounded-2xl bg-gold hover:bg-gold-dark text-ink font-sans font-semibold text-sm shadow-lg transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
                         >
                             {saving && <div className="w-4 h-4 border-2 border-cream/50 border-t-cream rounded-full animate-spin" />}
                             {saving ? 'Salvataggio…' : initial ? 'Salva Modifiche' : 'Aggiungi Locale'}
@@ -458,12 +458,12 @@ function LocaleFormModal({ initial, onSave, onClose, saving }: {
 }
 
 // ─── Helpers ───────────────────────────────────────────────────────────────
-const inputCx = 'w-full px-4 py-3 rounded-xl border border-anthracite/15 font-sans text-sm text-anthracite bg-card focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all'
+const inputCx = 'w-full px-4 py-3 rounded-xl border border-anthracite/15 font-sans text-sm text-anthracite bg-card focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-[color,background-color,border-color,opacity,transform]'
 
 function Field({ label, children, required }: { label: string; children: React.ReactNode; required?: boolean }) {
     return (
         <div className="space-y-1.5">
-            <label className="font-sans text-xs font-bold text-anthracite/60 uppercase tracking-wider">
+            <label className="font-sans text-xs font-semibold text-anthracite/70">
                 {label}{required && <span className="text-gold ml-1">*</span>}
             </label>
             {children}

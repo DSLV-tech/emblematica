@@ -28,19 +28,18 @@ export default function NavigationPanel({ routeInfo, destName, onStop }: Navigat
                 {/* Header */}
                 <div className="flex items-center gap-4 px-5 py-4">
                     <div className="relative flex-shrink-0 w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center text-gold">
-                        <div className="absolute w-full h-full rounded-full bg-gold/20 animate-ping motion-reduce:hidden" />
                         <NavigationArrow size={20} weight="regular" className="relative z-10" aria-hidden />
                     </div>
 
                     <div className="flex-1 min-w-0">
-                        <p className="eyebrow text-cream/50 mb-0.5">{t('navpanel.active')}</p>
                         <p className="font-display text-base font-semibold text-cream truncate">{destName}</p>
+                        <p className="meta-label text-cream/65">{t('navpanel.active')}</p>
                     </div>
 
                     <button
                         onClick={onStop}
                         aria-label={t('generic.close')}
-                        className="flex-shrink-0 w-9 h-9 rounded-full bg-white/10 hover:bg-terracotta/40 flex items-center justify-center transition-colors"
+                        className="flex-shrink-0 w-11 h-11 rounded-full bg-white/10 hover:bg-terracotta/40 flex items-center justify-center transition-colors"
                     >
                         <X size={18} weight="regular" />
                     </button>
@@ -50,7 +49,7 @@ export default function NavigationPanel({ routeInfo, destName, onStop }: Navigat
                 <div className="flex items-center divide-x divide-white/10 rtl:divide-x-reverse border-t border-white/10">
                     {stats.map(s => (
                         <div key={s.label} className="flex-1 flex flex-col items-center py-3">
-                            <span className="eyebrow text-[10px] text-cream/50">{s.label}</span>
+                            <span className="meta-label text-xs text-cream/65">{s.label}</span>
                             <span className="font-display text-xl font-semibold text-gold mt-0.5 tabular-nums">{s.value}</span>
                         </div>
                     ))}
@@ -60,7 +59,7 @@ export default function NavigationPanel({ routeInfo, destName, onStop }: Navigat
                 <button
                     onClick={() => setShowSteps(!showSteps)}
                     aria-expanded={showSteps}
-                    className="w-full flex items-center justify-center gap-2 py-3 border-t border-white/10 font-sans text-xs text-cream/55 hover:text-cream transition-colors"
+                    className="w-full flex items-center justify-center gap-2 py-3 border-t border-white/10 font-sans text-xs text-cream/65 hover:text-cream transition-colors"
                 >
                     {showSteps ? t('navpanel.hide_steps') : t('navpanel.show_steps')}
                     <CaretDown size={14} className={`transition-transform ${showSteps ? 'rotate-180' : ''}`} aria-hidden />
@@ -72,13 +71,13 @@ export default function NavigationPanel({ routeInfo, destName, onStop }: Navigat
                         {routeInfo.steps.map((step, i) => (
                                 <li key={i} className="flex items-start gap-3 px-5 py-3 border-b border-white/5 last:border-0">
                                     <div className="w-6 h-6 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                        <span className="font-sans text-[10px] font-bold text-gold tabular-nums">{i + 1}</span>
+                                        <span className="font-sans text-xs font-semibold text-gold tabular-nums">{i + 1}</span>
                                     </div>
                                     <div className="flex-1">
                                         <p className="font-sans text-sm text-cream leading-snug">
                                             {step.road ? t('turn.on_road', { instruction: t(step.maneuver), road: step.road }) : t(step.maneuver)}
                                         </p>
-                                        <p className="font-sans text-[11px] text-cream/40 mt-0.5">{formatDistance(step.distance)}</p>
+                                        <p className="font-sans text-xs text-cream/65 mt-0.5">{formatDistance(step.distance)}</p>
                                     </div>
                                 </li>
                             ))}

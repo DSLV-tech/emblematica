@@ -58,7 +58,7 @@ export default function ImageUpload({
   return (
     <div className="space-y-1.5">
       {label && (
-        <span className="block font-sans text-xs font-semibold text-anthracite/60 uppercase tracking-widest">
+        <span className="block font-sans text-xs font-semibold text-anthracite/70">
           {label}
         </span>
       )}
@@ -97,7 +97,7 @@ export default function ImageUpload({
             )}
           </>
         ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-anthracite/40">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-anthracite/70">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <rect x="3" y="3" width="18" height="18" rx="3" />
               <circle cx="8.5" cy="8.5" r="1.5" />
@@ -112,7 +112,7 @@ export default function ImageUpload({
           <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center gap-3">
             <div className="w-2/3 bg-white/20 rounded-full h-1.5 overflow-hidden">
               <div
-                className="h-full bg-gold rounded-full transition-all duration-300"
+                className="h-full bg-gold rounded-full transition-[color,background-color,border-color,opacity,transform] duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>

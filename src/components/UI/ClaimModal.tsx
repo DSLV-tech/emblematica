@@ -132,7 +132,7 @@ export default function ClaimModal({ locale, user, onClose }: ClaimModalProps) {
                     </div>
                     <div className="flex-1">
                         <h2 className="font-serif text-lg font-semibold text-anthracite">{t('claim.title')}</h2>
-                        <p className="font-sans text-xs text-anthracite/50 truncate">{locale.name}</p>
+                        <p className="font-sans text-xs text-anthracite/70 truncate">{locale.name}</p>
                     </div>
                     <button onClick={onClose} aria-label={t('generic.close')} className="w-9 h-9 rounded-full bg-anthracite/5 hover:bg-anthracite/10 flex items-center justify-center text-anthracite transition-colors">
                         <X size={18} />
@@ -145,10 +145,10 @@ export default function ClaimModal({ locale, user, onClose }: ClaimModalProps) {
                         <div className="text-center py-6 space-y-4">
                             <div className="w-16 h-16 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center mx-auto"><CheckCircle size={36} /></div>
                             <h3 className="font-serif text-xl font-semibold text-anthracite">{t('claim.sent_title')}</h3>
-                            <p className="font-sans text-sm text-anthracite/60 leading-relaxed max-w-xs mx-auto">
+                            <p className="font-sans text-sm text-anthracite/70 leading-relaxed max-w-xs mx-auto">
                                 {t('claim.sent_body', { email: form.contactEmail })}
                             </p>
-                            <button onClick={onClose} className="mt-4 px-6 py-3 rounded-2xl bg-anthracite text-cream font-sans font-bold text-sm hover:bg-anthracite/80 transition-colors">
+                            <button onClick={onClose} className="mt-4 px-6 py-3 rounded-2xl bg-anthracite text-cream font-sans font-semibold text-sm hover:bg-anthracite/80 transition-colors">
                                 {t('generic.close')}
                             </button>
                         </div>
@@ -158,10 +158,10 @@ export default function ClaimModal({ locale, user, onClose }: ClaimModalProps) {
                         <div className="text-center py-6 space-y-4">
                             <div className="w-16 h-16 rounded-full bg-gold/10 text-gold-dark flex items-center justify-center mx-auto"><ClipboardText size={36} /></div>
                             <h3 className="font-serif text-xl font-semibold text-anthracite">{t('claim.already_title')}</h3>
-                            <p className="font-sans text-sm text-anthracite/60 leading-relaxed max-w-xs mx-auto">
+                            <p className="font-sans text-sm text-anthracite/70 leading-relaxed max-w-xs mx-auto">
                                 {t('claim.already_body')}
                             </p>
-                            <button onClick={onClose} className="mt-4 px-6 py-3 rounded-2xl bg-anthracite text-cream font-sans font-bold text-sm">
+                            <button onClick={onClose} className="mt-4 px-6 py-3 rounded-2xl bg-anthracite text-cream font-sans font-semibold text-sm">
                                 {t('generic.ok')}
                             </button>
                         </div>
@@ -190,14 +190,14 @@ export default function ClaimModal({ locale, user, onClose }: ClaimModalProps) {
 
                             {/* Role */}
                             <div>
-                                <label className="font-sans text-xs font-bold text-anthracite/60 uppercase tracking-wider mb-2 block">{t('claim.role')}</label>
+                                <label className="font-sans text-xs font-semibold text-anthracite/70 mb-2 block">{t('claim.role')}</label>
                                 <div className="flex flex-wrap gap-2">
                                     {ROLES.map(r => (
                                         <button
                                             key={r.id}
                                             aria-pressed={form.role === r.id}
                                             onClick={() => setForm(f => ({ ...f, role: r.id }))}
-                                            className={`px-3 py-1.5 rounded-full font-sans text-xs font-semibold transition-all border ${form.role === r.id
+                                            className={`px-3 py-1.5 rounded-full font-sans text-xs font-semibold transition-[color,background-color,border-color,opacity,transform] border ${form.role === r.id
                                                     ? 'bg-anthracite text-cream border-anthracite'
                                                     : 'bg-card text-anthracite/70 border-anthracite/20 hover:border-anthracite/40'
                                                 }`}
@@ -242,20 +242,20 @@ export default function ClaimModal({ locale, user, onClose }: ClaimModalProps) {
                                     className="input-base resize-none"
                                     placeholder={t('claim.message_ph')}
                                 />
-                                <p className="font-sans text-[10px] text-anthracite/40 mt-1 text-end">{form.message.length}/200</p>
+                                <p className="font-sans text-xs text-anthracite/70 mt-1 text-end">{form.message.length}/200</p>
                             </Field>
 
                             {/* Submit */}
                             <button
                                 onClick={handleSubmit}
                                 disabled={submitting || checking}
-                                className="w-full py-4 rounded-full bg-ink text-cream font-sans font-semibold text-sm hover:bg-anthracite/80 transition-all active:scale-95 disabled:opacity-60 flex items-center justify-center gap-2"
+                                className="w-full py-4 rounded-full bg-ink text-cream font-sans font-semibold text-sm hover:bg-anthracite/80 transition-[color,background-color,border-color,opacity,transform] active:scale-[0.98] disabled:opacity-60 flex items-center justify-center gap-2"
                             >
                                 {(submitting || checking) && <div className="w-4 h-4 border-2 border-cream/50 border-t-cream rounded-full animate-spin" />}
                                 {submitting ? t('claim.submitting') : checking ? t('claim.checking') : t('claim.submit')}
                             </button>
 
-                            <p className="font-sans text-[10px] text-anthracite/40 text-center leading-relaxed">
+                            <p className="font-sans text-xs text-anthracite/70 text-center leading-relaxed">
                                 {t('claim.disclaimer')}
                             </p>
                         </div>
@@ -269,7 +269,7 @@ export default function ClaimModal({ locale, user, onClose }: ClaimModalProps) {
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
     return (
         <div>
-            <label className="font-sans text-xs font-bold text-anthracite/60 uppercase tracking-wider mb-2 block">{label}</label>
+            <label className="font-sans text-xs font-semibold text-anthracite/70 mb-2 block">{label}</label>
             {children}
             {error && <p className="font-sans text-xs text-red-500 mt-1">{error}</p>}
         </div>

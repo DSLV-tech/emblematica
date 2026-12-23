@@ -12,7 +12,8 @@ interface CategoryFilterProps {
 }
 
 const chipBase = `
-  flex-shrink-0 flex items-center gap-1.5 h-8 pl-2.5 pr-3 rounded-full
+  relative flex-shrink-0 flex items-center gap-1.5 h-9 ps-3 pe-3.5 rounded-full
+  after:absolute after:-inset-y-1 after:inset-x-0
   font-sans text-[13px] font-medium whitespace-nowrap
   transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97]
 `

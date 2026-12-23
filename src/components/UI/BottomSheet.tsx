@@ -80,42 +80,42 @@ export default function BottomSheet({
           <button
             onClick={onClose}
             aria-label={t('generic.close')}
-            className="absolute top-3 end-3 w-9 h-9 rounded-full bg-black/35 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/55 transition-colors"
+            className="absolute top-3 end-3 w-11 h-11 rounded-full bg-black/35 backdrop-blur-md text-white flex items-center justify-center hover:bg-black/55 transition-colors"
           >
             <X size={18} weight="regular" />
           </button>
 
           {/* Title block on image */}
-          <div className="absolute bottom-0 left-5 right-5">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="eyebrow inline-flex items-center gap-1.5 text-cream/80">
+          <div className="absolute bottom-0 inset-x-5">
+            <h2 className="font-display text-[22px] font-semibold leading-tight text-cream text-balance">
+              {locale.name}
+            </h2>
+            <div className="flex items-center gap-3 mt-1.5">
+              <span className="meta-label inline-flex items-center gap-1.5 text-cream/80">
                 <CategoryIcon category={locale.category} size={14} weight="regular" className="text-gold" />
                 {t(`cat.${locale.category}`)}
               </span>
               {locale.founded_year && (
-                <span className="eyebrow text-gold">· {t('locale.since', { year: locale.founded_year })}</span>
+                <span className="meta-label text-cream/80">{t('locale.since', { year: locale.founded_year })}</span>
               )}
             </div>
-            <h2 className="font-display text-[22px] font-semibold leading-tight text-cream text-balance">
-              {locale.name}
-            </h2>
           </div>
         </div>
 
         {/* Content */}
-        <div className="px-5 pt-3" style={{ paddingBottom: 'max(20px, env(safe-area-inset-bottom))' }}>
-          <p className="font-serif italic text-[13px] text-cream/55 mb-3 flex items-start gap-1.5">
+        <div className="px-5 pt-4" style={{ paddingBottom: 'max(20px, env(safe-area-inset-bottom))' }}>
+          <p className="font-sans text-sm text-cream/65 mb-3 flex items-start gap-1.5">
             <MapPin size={15} className="text-gold flex-shrink-0 mt-[2px]" aria-hidden />
             {locale.address}
           </p>
 
           {locale.protected && (
-            <p className="eyebrow inline-flex items-center gap-1.5 text-gold border border-gold/30 bg-gold/10 rounded-full px-2.5 py-1 mb-3">
-              <SealCheck size={14} weight="regular" aria-hidden /> {t('locale.protected')}
+            <p className="meta-label flex items-center gap-1.5 text-gold mb-3">
+              <SealCheck size={15} weight="regular" aria-hidden /> {t('locale.protected')}
             </p>
           )}
 
-          <p className="font-sans text-[14px] text-cream/75 leading-relaxed mb-5 line-clamp-3">
+          <p className="font-sans text-[15px] text-cream/80 leading-relaxed mb-5 line-clamp-3">
             {locale.description}
           </p>
 
@@ -130,7 +130,7 @@ export default function BottomSheet({
             <button
               onClick={() => onToggleFavorite(locale.id)}
               className={`
-                w-12 h-12 rounded-full flex items-center justify-center border transition-[background-color,border-color,color,transform] duration-200 active:scale-95
+                w-12 h-12 rounded-full flex items-center justify-center border transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98]
                 ${isFavorite
                   ? 'bg-terracotta border-terracotta text-cream'
                   : 'bg-white/5 border-white/12 text-cream/80 hover:text-cream hover:border-white/25'

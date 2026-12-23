@@ -1,221 +1,76 @@
-// Logo SVG component for Emblematica
-// Uses the Gaudí trencadís medallion + typographic wordmark
+// Logo Emblematica: rosa dei venti composta da otto tessere di trencadís.
+// Le stesse forme sono in public/icons/icon.svg, nelle icone PNG e in public/offline.html.
 
 interface LogoProps {
-    size?: 'sm' | 'md' | 'lg' | 'xl'
-    variant?: 'full' | 'symbol' | 'wordmark'
-    /** Override the color scheme for dark backgrounds */
+    size?: 'sm' | 'lg' | 'xl'
+    variant?: 'full' | 'symbol'
+    /** Per i fondi scuri */
     dark?: boolean
 }
 
 const SIZES = {
-    sm: { symbol: 32, fontSize1: 13, fontSize2: 8 },
-    md: { symbol: 48, fontSize1: 18, fontSize2: 11 },
-    lg: { symbol: 80, fontSize1: 28, fontSize2: 16 },
-    xl: { symbol: 140, fontSize1: 46, fontSize2: 26 },
+    sm: { symbol: 36, name: 14, motto: 9 },
+    lg: { symbol: 96, name: 30, motto: 16 },
+    xl: { symbol: 148, name: 46, motto: 23 },
 }
 
-export default function Logo({ size = 'md', variant = 'full', dark = false }: LogoProps) {
-    const s = SIZES[size]
-    const gold = '#C9A84C'
-    const terracotta = '#C4722A'
-    const anthracite = dark ? '#F4EDE1' : '#1F1F23'
-    const goldLight = '#D4AF37'
+const CARDINAL_TILE = 'M42.7 28.72L37.14 15.31L50 1L62.86 15.31L57.3 28.72A22.5 22.5 0 0 0 42.7 28.72Z'
+const DIAGONAL_TILE = 'M42.7 28.72L38.29 18.08L50 8.5L61.71 18.08L57.3 28.72A22.5 22.5 0 0 0 42.7 28.72Z'
+const LETTER_E = 'M42.3 41.3H57.2V47H55.5C55 44.8 54 43.6 51.8 43.6H49.2V48.7H50.4C51.8 48.7 52.4 48 52.6 46.6H54V53H52.6C52.4 51.6 51.8 50.9 50.4 50.9H49.2V56.4H52.2C54.6 56.4 55.7 55.1 56.3 52.6H58L57.4 58.7H42.3V57.2L44.6 56.7V43.3L42.3 42.8Z'
 
-    // Symbol-only: just the medallion
+const CREAM = '#F4EDE1'
+
+export default function Logo({ size = 'lg', variant = 'full', dark = false }: LogoProps) {
+    const s = SIZES[size]
+
     if (variant === 'symbol') {
         return (
-            <svg
-                width={s.symbol}
-                height={s.symbol}
-                viewBox="0 0 100 100"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-label="Emblematica logo"
-            >
-                <MedallionPaths gold={gold} terracotta={terracotta} anthracite={anthracite} goldLight={goldLight} />
+            <svg width={s.symbol} height={s.symbol} viewBox="0 0 100 100" role="img" aria-label="Emblematica">
+                <Mark dark={dark} />
             </svg>
         )
     }
 
-    // Wordmark only
-    if (variant === 'wordmark') {
-        return (
-            <svg
-                width={s.symbol * 3}
-                height={s.symbol}
-                viewBox="0 0 300 100"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-label="Emblematica"
-            >
-                <WordmarkPaths anthracite={anthracite} gold={gold} fontSize1={s.fontSize1} fontSize2={s.fontSize2} cx={150} cy={30} />
-            </svg>
-        )
-    }
-
-    // Full: symbol above wordmark
-    const symbolH = s.symbol
-    const gap = size === 'xl' ? 16 : size === 'lg' ? 12 : 8
-    const wordH = s.fontSize1 * 1.6 + s.fontSize2 * 1.8 + gap
-    const totalH = symbolH + gap + wordH
-    const totalW = Math.max(s.symbol, s.fontSize1 * 10)
+    const width = s.name * 10
+    const nameY = s.symbol + s.name * 1.45
+    const mottoY = nameY + s.motto * 1.75
+    const tracking = s.name * 0.09
+    const serif = { textAnchor: 'middle', fontFamily: 'Fraunces, Georgia, serif' } as const
 
     return (
         <svg
-            width={totalW}
-            height={totalH}
-            viewBox={`0 0 ${totalW} ${totalH}`}
-            xmlns="http://www.w3.org/2000/svg"
+            width={width}
+            height={mottoY + s.motto * 0.5}
+            viewBox={`0 0 ${width} ${mottoY + s.motto * 0.5}`}
+            role="img"
             aria-label="Emblematica"
             style={{ maxWidth: '100%', height: 'auto' }}
         >
-            {/* Medallion centered horizontally */}
-            <g transform={`translate(${totalW / 2 - symbolH / 2}, 0)`}>
-                <svg width={symbolH} height={symbolH} viewBox="0 0 100 100">
-                    <MedallionPaths gold={gold} terracotta={terracotta} anthracite={anthracite} goldLight={goldLight} />
-                </svg>
-            </g>
-            {/* Wordmark below */}
-            <WordmarkPaths
-                anthracite={anthracite}
-                gold={gold}
-                fontSize1={s.fontSize1}
-                fontSize2={s.fontSize2}
-                cx={totalW / 2}
-                cy={symbolH + gap + s.fontSize1}
-            />
+            <svg x={(width - s.symbol) / 2} width={s.symbol} height={s.symbol} viewBox="0 0 100 100">
+                <Mark dark={dark} />
+            </svg>
+            {/* La spaziatura segue anche l'ultima lettera: mezzo passo per ricentrare */}
+            <text {...serif} x={(width + tracking) / 2} y={nameY} fontWeight="600" fontSize={s.name} letterSpacing={tracking} fill={dark ? CREAM : '#1F1F23'}>
+                EMBLEMATICA
+            </text>
+            <text {...serif} x={width / 2} y={mottoY} fontStyle="italic" fontSize={s.motto} fill={dark ? '#C9A84C' : '#85651C'}>
+                Scopri · Preserva · Racconta
+            </text>
         </svg>
     )
 }
 
-// ─── Medallion SVG paths ────────────────────────────────────────────────────
-function MedallionPaths({ gold, terracotta, anthracite, goldLight }: { gold: string; terracotta: string; anthracite: string; goldLight: string }) {
+function Mark({ dark }: { dark: boolean }) {
     return (
         <>
-            {/* Outer ring */}
-            <circle cx="50" cy="50" r="47" fill={goldLight} opacity="0.15" />
-            <circle cx="50" cy="50" r="47" fill="none" stroke={anthracite} strokeWidth="2" />
-
-            {/* Trencadís mosaic segments — 8 sections */}
-            {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => (
-                <g key={angle} transform={`rotate(${angle} 50 50)`}>
-                    <path
-                        d="M50 50 L50 8 A42 42 0 0 1 79 21 Z"
-                        fill={i % 2 === 0 ? gold : terracotta}
-                        opacity="0.75"
-                        stroke={anthracite}
-                        strokeWidth="0.8"
-                    />
-                    {/* Inner mosaic fragment */}
-                    <path
-                        d="M50 50 L55 20 A42 42 0 0 1 70 28 Z"
-                        fill={i % 2 === 0 ? terracotta : gold}
-                        opacity="0.5"
-                        stroke={anthracite}
-                        strokeWidth="0.5"
-                    />
-                </g>
+            {[0, 90, 180, 270].map(angle => (
+                <path key={angle} d={CARDINAL_TILE} fill="#C9A84C" transform={`rotate(${angle} 50 50)`} />
             ))}
-
-            {/* Star spikes */}
-            {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
-                <g key={`spike-${angle}`} transform={`rotate(${angle} 50 50)`}>
-                    <polygon
-                        points="50,4 46,18 54,18"
-                        fill={anthracite}
-                    />
-                </g>
+            {[45, 135, 225, 315].map(angle => (
+                <path key={angle} d={DIAGONAL_TILE} fill="#B5532C" transform={`rotate(${angle} 50 50)`} />
             ))}
-
-            {/* Inner circle */}
-            <circle cx="50" cy="50" r="22" fill="#FAFAF0" stroke={anthracite} strokeWidth="1.5" />
-
-            {/* Art Nouveau inner ornament */}
-            {[0, 90, 180, 270].map((angle) => (
-                <g key={`curl-${angle}`} transform={`rotate(${angle} 50 50)`}>
-                    <path
-                        d="M50 30 C47 36 43 36 42 40 C41 44 44 44 44 48"
-                        fill="none"
-                        stroke={gold}
-                        strokeWidth="1.2"
-                        strokeLinecap="round"
-                    />
-                    <path
-                        d="M50 30 C53 36 57 36 58 40 C59 44 56 44 56 48"
-                        fill="none"
-                        stroke={gold}
-                        strokeWidth="1.2"
-                        strokeLinecap="round"
-                    />
-                </g>
-            ))}
-
-            {/* Central B monogram */}
-            <circle cx="50" cy="50" r="11" fill={anthracite} />
-            <text
-                x="50"
-                y="55"
-                textAnchor="middle"
-                fontFamily="Fraunces, Georgia, serif"
-                fontWeight="bold"
-                fontSize="14"
-                fill="#F4EDE1"
-                letterSpacing="-0.5"
-            >
-                E
-            </text>
-        </>
-    )
-}
-
-// ─── Wordmark SVG text ──────────────────────────────────────────────────────
-function WordmarkPaths({ anthracite, gold, fontSize1, fontSize2, cx, cy }: {
-    anthracite: string; gold: string
-    fontSize1: number; fontSize2: number
-    cx: number; cy: number
-}) {
-    const lineY = cy + fontSize1 * 0.35
-    const lineW = fontSize1 * 3.8
-    return (
-        <>
-            {/* BARNA */}
-            <text
-                x={cx}
-                y={cy}
-                textAnchor="middle"
-                fontFamily="Fraunces, Georgia, serif"
-                fontWeight="700"
-                fontSize={fontSize1}
-                fill={anthracite}
-                letterSpacing={fontSize1 * 0.12}
-            >
-                EMBLEMATICA
-            </text>
-
-            {/* Divider line */}
-            <line
-                x1={cx - lineW / 2}
-                y1={lineY}
-                x2={cx + lineW / 2}
-                y2={lineY}
-                stroke={gold}
-                strokeWidth={fontSize2 * 0.15}
-            />
-
-            {/* Emblemàtica */}
-            <text
-                x={cx}
-                y={lineY + fontSize2 * 1.6}
-                textAnchor="middle"
-                fontFamily="Fraunces, Georgia, serif"
-                fontStyle="italic"
-                fontWeight="400"
-                fontSize={fontSize2}
-                fill={gold}
-                letterSpacing={fontSize2 * 0.05}
-            >
-                Scopri · Preserva · Racconta
-            </text>
+            <circle cx="50" cy="50" r="19.5" fill={dark ? CREAM : '#1F1F23'} />
+            <path d={LETTER_E} fill={dark ? '#141416' : CREAM} />
         </>
     )
 }

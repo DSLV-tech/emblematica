@@ -2,7 +2,7 @@
 // Ogni host contattato con fetch da qui deve comparire in connect-src (next.config.ts).
 
 const VERSION = 'v1'
-const SHELL_CACHE = `shell-${VERSION}`
+const SHELL_CACHE = 'shell-v2' // da incrementare quando cambiano le icone o offline.html
 const STATIC_CACHE = `static-${VERSION}`
 const FONTS_CACHE = `fonts-${VERSION}`
 const TILES_CACHE = `tiles-${VERSION}`

@@ -1,7 +1,7 @@
 'use client'
 
 import {
-    Bank, BookOpenText, Envelope, Heart, Info, Leaf, MapTrifold, NavigationArrow, UsersThree, type Icon,
+    BookOpenText, Envelope, Heart, Info, MapTrifold, NavigationArrow, type Icon,
 } from '@phosphor-icons/react'
 import Logo from '../components/UI/Logo'
 import ViewHeader from '../components/UI/ViewHeader'
@@ -15,17 +15,17 @@ interface AboutViewProps {
 type Item = { icon: Icon; title: TranslationKey; desc: TranslationKey }
 
 const TIMELINE: { year: string; event: TranslationKey | null; desc: TranslationKey }[] = [
-    { year: '1997', event: null,        desc: 'about.t1_desc' },   // Els Quatre Gats: nome proprio, non si traduce
+    { year: '1897', event: null,        desc: 'about.t1_desc' },   // Els Quatre Gats: nome proprio, non si traduce
     { year: '2003', event: 'about.t2',  desc: 'about.t2_desc' },
     { year: '2015', event: 'about.t3',  desc: 'about.t3_desc' },
     { year: '2024', event: 'about.t4',  desc: 'about.t4_desc' },
 ]
 
-const VALUES: Item[] = [
-    { icon: Bank,       title: 'about.v_memory',    desc: 'about.v_memory_desc' },
-    { icon: MapTrifold, title: 'about.v_access',    desc: 'about.v_access_desc' },
-    { icon: UsersThree, title: 'about.v_community', desc: 'about.v_community_desc' },
-    { icon: Leaf,       title: 'about.v_sustain',   desc: 'about.v_sustain_desc' },
+const VALUES: { title: TranslationKey; desc: TranslationKey }[] = [
+    { title: 'about.v_memory',    desc: 'about.v_memory_desc' },
+    { title: 'about.v_access',    desc: 'about.v_access_desc' },
+    { title: 'about.v_community', desc: 'about.v_community_desc' },
+    { title: 'about.v_sustain',   desc: 'about.v_sustain_desc' },
 ]
 
 const FEATURES: Item[] = [
@@ -57,49 +57,39 @@ export default function AboutView({ onClose }: AboutViewProps) {
 
                     {/* Mission */}
                     <div
-                        className="rounded-3xl p-8 relative overflow-hidden"
-                        style={{ background: 'linear-gradient(135deg, #26262B 0%, #141416 100%)' }}
-                    >
-                        <div
-                            className="absolute inset-0 opacity-10"
-                            style={{ backgroundImage: 'radial-gradient(ellipse at 20% 50%, #C9A84C 0%, transparent 60%)' }}
-                        />
-                        <p className="eyebrow text-gold/80 mb-3 relative">{t('about.mission')}</p>
-                        <blockquote className="font-serif italic text-2xl text-cream leading-snug relative text-pretty">
+                        className="panel-night rounded-3xl p-8">
+                        <h2 className="font-sans text-base font-medium text-gold mb-4">{t('about.mission')}</h2>
+                        <blockquote className="font-serif italic text-2xl text-cream leading-snug text-pretty">
                             “{t('about.quote')}”
                         </blockquote>
-                        <p className="font-sans text-sm text-cream/50 mt-4 relative">— Emblematica</p>
+                        <p className="font-sans text-sm text-cream/65 mt-4">— Emblematica</p>
                     </div>
 
                     {/* Values */}
                     <section>
                         <h2 className="font-serif text-2xl font-semibold text-anthracite mb-6">{t('about.values')}</h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <dl className="grid sm:grid-cols-2 gap-x-10 border-t border-anthracite/10">
                             {VALUES.map(v => (
-                                <div key={v.title} className="card-raised rounded-3xl p-6">
-                                    <v.icon size={28} className="text-gold-dark mb-3" />
-                                    <h3 className="font-serif text-lg font-semibold text-anthracite mb-1">{t(v.title)}</h3>
-                                    <p className="font-sans text-sm text-anthracite/60 leading-relaxed">{t(v.desc)}</p>
+                                <div key={v.title} className="py-5 border-b border-anthracite/10">
+                                    <dt className="font-serif text-lg font-semibold text-anthracite mb-1">{t(v.title)}</dt>
+                                    <dd className="font-sans text-sm text-anthracite/70 leading-relaxed">{t(v.desc)}</dd>
                                 </div>
                             ))}
-                        </div>
+                        </dl>
                     </section>
 
                     {/* Timeline */}
                     <section>
                         <h2 className="font-serif text-2xl font-semibold text-anthracite mb-8">{t('about.history')}</h2>
-                        <ol className="relative space-y-8">
-                            <div className="absolute start-6 top-0 bottom-0 w-px bg-gold/25" aria-hidden />
+                        <ol className="space-y-6">
                             {TIMELINE.map(item => (
-                                <li key={item.year} className="flex gap-6 ps-2">
-                                    <div className="relative flex-shrink-0 w-10 h-10 rounded-full bg-gold flex items-center justify-center z-10 shadow-[0_0_0_4px_var(--color-cream)]">
-                                        <span className="font-sans text-[10px] font-bold text-ink leading-none tabular-nums">{item.year}</span>
-                                    </div>
-                                    <div className="pt-1.5 pb-4">
-                                        <h3 className="font-serif text-base font-semibold text-anthracite">
+                                <li key={item.year} className="grid grid-cols-[4rem_1fr] gap-x-4">
+                                    <span className="font-serif text-xl leading-6 text-gold-dark tabular-nums">{item.year}</span>
+                                    <div>
+                                        <h3 className="font-serif text-lg leading-6 font-semibold text-anthracite">
                                             {item.event ? t(item.event) : 'Els Quatre Gats'}
                                         </h3>
-                                        <p className="font-sans text-sm text-anthracite/60 leading-relaxed mt-1">{t(item.desc)}</p>
+                                        <p className="font-sans text-sm text-anthracite/70 leading-relaxed mt-1">{t(item.desc)}</p>
                                     </div>
                                 </li>
                             ))}
@@ -115,7 +105,7 @@ export default function AboutView({ onClose }: AboutViewProps) {
                                     <f.icon size={24} className="text-gold-dark flex-shrink-0 mt-0.5" />
                                     <div>
                                         <p className="font-sans text-sm font-semibold text-anthracite">{t(f.title)}</p>
-                                        <p className="font-sans text-sm text-anthracite/55 mt-0.5 leading-relaxed">{t(f.desc)}</p>
+                                        <p className="font-sans text-sm text-anthracite/70 mt-0.5 leading-relaxed">{t(f.desc)}</p>
                                     </div>
                                 </div>
                             ))}
@@ -125,7 +115,7 @@ export default function AboutView({ onClose }: AboutViewProps) {
                     {/* Contact */}
                     <section className="rounded-3xl border border-gold/35 p-8 text-center bg-gold/[0.06]">
                         <h2 className="font-serif text-2xl font-semibold text-anthracite mb-2">{t('about.contact_title')}</h2>
-                        <p className="font-sans text-sm text-anthracite/60 leading-relaxed mb-6 max-w-xs mx-auto">
+                        <p className="font-sans text-sm text-anthracite/70 leading-relaxed mb-6 max-w-xs mx-auto">
                             {t('about.contact_body')}
                         </p>
                         <a
@@ -138,7 +128,7 @@ export default function AboutView({ onClose }: AboutViewProps) {
                     </section>
 
                     {/* Legal footnote */}
-                    <p className="text-center font-sans text-[11px] text-anthracite/40 leading-relaxed pb-4">
+                    <p className="text-center font-sans text-xs text-anthracite/70 leading-relaxed pb-4">
                         © {new Date().getFullYear()} Emblematica. {t('about.rights')}<br />
                         {t('about.disclaimer')}
                     </p>

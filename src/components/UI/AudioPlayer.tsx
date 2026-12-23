@@ -16,7 +16,7 @@ export default function AudioPlayer({ text, localeName }: AudioPlayerProps) {
 
     if (state === 'unsupported') {
         return (
-            <div className="flex items-center gap-3 bg-anthracite/5 rounded-2xl px-4 py-3 text-anthracite/40">
+            <div className="flex items-center gap-3 bg-anthracite/5 rounded-2xl px-4 py-3 text-anthracite/70">
                 <SpeakerSlash size={20} />
                 <p className="font-sans text-xs">{t('audio.unsupported')}</p>
             </div>
@@ -26,9 +26,9 @@ export default function AudioPlayer({ text, localeName }: AudioPlayerProps) {
     const isActive = state === 'playing' || state === 'paused'
 
     return (
-        <div className={`rounded-3xl border transition-all duration-300 overflow-hidden ${isActive
-                ? 'bg-anthracite border-anthracite/20 shadow-xl'
-                : 'bg-card border-anthracite/10 shadow-sm hover:shadow-md'
+        <div className={`rounded-3xl border transition-[color,background-color,border-color,opacity,transform] duration-300 overflow-hidden ${isActive
+                ? 'bg-anthracite border-anthracite/20'
+                : 'bg-card border-anthracite/10'
             }`}>
             {/* Top bar */}
             <div className="flex items-center gap-4 px-5 py-4">
@@ -36,21 +36,23 @@ export default function AudioPlayer({ text, localeName }: AudioPlayerProps) {
                 <button
                     onClick={toggle}
                     disabled={state === 'loading'}
-                    className={`w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 transition-all active:scale-90 ${isActive
-                            ? 'bg-gold shadow-[0_0_20px_rgba(201,168,76,0.5)]'
+                    aria-label={`${t('detail.audio')}: ${localeName}`}
+                    aria-pressed={state === 'playing'}
+                    className={`w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 transition-[color,background-color,border-color,opacity,transform] active:scale-[0.98] ${isActive
+                            ? 'bg-gold'
                             : 'bg-gold/90 hover:bg-gold'
                         } disabled:opacity-60`}
                 >
                     {state === 'loading' ? (
-                        <div className="w-4 h-4 border-2 border-cream/50 border-t-cream rounded-full animate-spin" />
+                        <div className="w-4 h-4 border-2 border-ink/30 border-t-ink rounded-full animate-spin" />
                     ) : state === 'playing' ? (
                         // Pause icon
-                        <svg className="w-5 h-5 text-cream" fill="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-5 h-5 text-ink" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
                         </svg>
                     ) : (
                         // Play icon
-                        <svg className="w-5 h-5 text-cream ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-5 h-5 text-ink ml-0.5" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M8 5v14l11-7z" />
                         </svg>
                     )}
@@ -60,7 +62,7 @@ export default function AudioPlayer({ text, localeName }: AudioPlayerProps) {
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between mb-1">
                         <div>
-                            <p className={`font-sans text-[10px] font-bold uppercase tracking-[0.2em] ${isActive ? 'text-gold/70' : 'text-gold/60'}`}>
+                            <p className={`meta-label ${isActive ? 'text-gold' : 'text-gold-dark'}`}>
                                 <Microphone size={12} className="inline -mt-0.5 me-1" />{t('detail.audio')}
                             </p>
                             <p className={`font-serif text-sm font-semibold truncate ${isActive ? 'text-cream' : 'text-anthracite'}`}>
@@ -68,29 +70,13 @@ export default function AudioPlayer({ text, localeName }: AudioPlayerProps) {
                             </p>
                         </div>
 
-                        {/* Animated waveform when playing */}
-                        {state === 'playing' && (
-                            <div className="flex items-end gap-0.5 h-6">
-                                {[0.4, 0.7, 1, 0.6, 0.9, 0.5, 0.8].map((h, i) => (
-                                    <div
-                                        key={i}
-                                        className="w-1 bg-gold rounded-full animate-pulse"
-                                        style={{
-                                            height: `${h * 100}%`,
-                                            animationDelay: `${i * 0.1}s`,
-                                            animationDuration: `${0.5 + i * 0.07}s`,
-                                        }}
-                                    />
-                                ))}
-                            </div>
-                        )}
                     </div>
 
                     {/* Progress bar */}
                     <div className={`h-1 rounded-full overflow-hidden ${isActive ? 'bg-white/10' : 'bg-anthracite/10'}`}>
                         <div
-                            className="h-full bg-gold rounded-full transition-all duration-300"
-                            style={{ width: `${progress * 100}%` }}
+                            className="h-full bg-gold origin-left rtl:origin-right transition-transform duration-300"
+                            style={{ transform: `scaleX(${progress})` }}
                         />
                     </div>
                 </div>
@@ -99,7 +85,8 @@ export default function AudioPlayer({ text, localeName }: AudioPlayerProps) {
                 {isActive && (
                     <button
                         onClick={stop}
-                        className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors flex-shrink-0"
+                        aria-label={t('generic.close')}
+                        className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors flex-shrink-0"
                     >
                         <svg className="w-4 h-4 text-cream" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M6 6h12v12H6z" />
@@ -116,10 +103,10 @@ export default function AudioPlayer({ text, localeName }: AudioPlayerProps) {
                             {words.map((word, i) => (
                                 <span
                                     key={i}
-                                    className={`transition-all duration-100 ${i === currentWord
+                                    className={`transition-[color,background-color,border-color,opacity,transform] duration-100 ${i === currentWord
                                             ? 'text-gold font-semibold'
                                             : i < currentWord
-                                                ? 'text-cream/40'
+                                                ? 'text-cream/65'
                                                 : 'text-cream/70'
                                         }`}
                                 >
@@ -134,7 +121,7 @@ export default function AudioPlayer({ text, localeName }: AudioPlayerProps) {
             {/* Ended state */}
             {state === 'ended' && (
                 <div className="px-5 pb-4">
-                    <p className="font-sans text-xs text-anthracite/50 text-center">
+                    <p className="font-sans text-xs text-anthracite/70 text-center">
                         <CheckCircle size={14} weight="fill" className="inline -mt-0.5 me-1 text-gold-dark" />{t('audio.completed')}
                     </p>
                 </div>

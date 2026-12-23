@@ -82,7 +82,7 @@ function createCustomIcon(category: string, isSelected: boolean, isProtected: bo
           box-shadow:${shadow};
           display:flex;align-items:center;justify-content:center;
           overflow:hidden;
-          transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+
         ">
           ${innerHtml}
         </div>
@@ -247,7 +247,7 @@ export default function MapView({ locales, selectedLocale, onMarkerClick, routeG
         >
           <CornersOut size={18} className="text-gold" aria-hidden />
           {t('map.show_all')}
-          <span className="text-cream/50 tabular-nums">{locales.length}</span>
+          <span className="text-cream/65 tabular-nums">{locales.length}</span>
         </button>
       )}
     </div>

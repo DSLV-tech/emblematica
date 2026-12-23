@@ -30,14 +30,14 @@ export default function SearchBar({ value, onChange, placeholder }: SearchBarPro
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}
-        className="flex-1 min-w-0 bg-transparent text-cream text-[15px] font-sans outline-none placeholder:text-cream/40 [&::-webkit-search-cancel-button]:hidden"
+        className="flex-1 min-w-0 bg-transparent text-cream text-base font-sans outline-none placeholder:text-cream/65 [&::-webkit-search-cancel-button]:hidden"
       />
       {value && (
         <button
           type="button"
           onClick={() => { onChange(''); inputRef.current?.focus() }}
           aria-label={t('generic.clear_search')}
-          className="w-8 h-8 rounded-full flex items-center justify-center text-cream/50 hover:text-cream hover:bg-white/10 transition-colors"
+          className="w-9 h-9 rounded-full flex items-center justify-center text-cream/65 hover:text-cream hover:bg-white/10 transition-colors"
         >
           <X size={16} weight="regular" aria-hidden />
         </button>

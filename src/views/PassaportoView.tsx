@@ -111,10 +111,7 @@ export default function PassaportoView({ stamps, loading, onClose }: PassaportoV
 
                         {/* ── Progress card ──────────────────────────────────── */}
                         <div
-                            className="rounded-3xl p-7 relative overflow-hidden"
-                            style={{ background: 'linear-gradient(135deg, #26262B 0%, #141416 100%)' }}
-                        >
-                            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(ellipse at 80% 20%, #C9A84C 0%, transparent 60%)' }} />
+                            className="panel-night rounded-3xl p-7">
 
                             <div className="flex items-center gap-6 relative">
                                 <div className="relative flex-shrink-0">
@@ -125,7 +122,7 @@ export default function PassaportoView({ stamps, loading, onClose }: PassaportoV
                                             fill="none"
                                             stroke="#C9A84C"
                                             strokeWidth="8"
-                                            strokeLinecap="round"
+                                            strokeLinecap={count > 0 ? 'round' : 'butt'}
                                             strokeDasharray={`${strokeDash} ${C}`}
                                             transform="rotate(-90 48 48)"
                                             style={{ transition: 'stroke-dasharray 0.8s ease' }}
@@ -135,9 +132,8 @@ export default function PassaportoView({ stamps, loading, onClose }: PassaportoV
                                     </svg>
                                 </div>
                                 <div>
-                                    <p className="eyebrow text-gold/80 mb-1">{t('passport.visited')}</p>
-                                    <p className="font-serif text-3xl font-bold text-cream">{pct}%</p>
-                                    <p className="font-sans text-xs text-cream/50 mt-1">{t('passport.worldwide')}</p>
+                                    <p className="font-serif text-3xl font-semibold text-cream">{pct}%</p>
+                                    <p className="font-sans text-sm text-cream/70 mt-1">{t('passport.visited')}, {t('passport.worldwide')}</p>
                                     {badge && (
                                         <div className="flex items-center gap-2 mt-3 bg-white/10 rounded-2xl px-3 py-1.5 w-fit">
                                             <badge.icon size={18} className="text-gold" />
@@ -155,7 +151,7 @@ export default function PassaportoView({ stamps, loading, onClose }: PassaportoV
                                     <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-gold"><nextBadge.icon size={18} /></div>
                                 </div>
                             )}
-                            {!nextBadge && count > 0 && (
+                            {totalGlobal > 0 && count >= totalGlobal && (
                                 <div className="mt-5 pt-4 border-t border-white/10 relative">
                                     <p className="font-sans text-xs text-gold font-semibold flex items-center gap-1.5"><Trophy size={16} /> {t('passport.all_done')}</p>
                                 </div>
@@ -165,17 +161,17 @@ export default function PassaportoView({ stamps, loading, onClose }: PassaportoV
                         {/* ── Badge globali ───────────────────────────────────── */}
                         <div>
                             <h2 className="font-serif text-lg font-semibold text-anthracite mb-4">{t('passport.badges')}</h2>
-                            <div className="flex gap-3 flex-wrap">
+                            <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
                                 {BADGE_THRESHOLDS.map(b => {
                                     const earned = count >= b.count
                                     return (
                                         <div
                                             key={b.count}
-                                            className={`flex flex-col items-center gap-1.5 px-4 py-3 rounded-2xl border transition-all ${earned ? 'bg-card border-anthracite/10 shadow-sm' : 'bg-anthracite/5 border-transparent opacity-40'}`}
+                                            className={`flex flex-col items-center gap-1.5 px-2 py-3 rounded-2xl border transition-[color,background-color,border-color,opacity,transform] ${earned ? 'bg-card border-gold-dark/40' : 'border-dashed border-anthracite/25'}`}
                                         >
-                                            <b.icon size={26} className={earned ? 'text-gold-dark' : 'text-anthracite/60'} />
-                                            <span className="font-sans text-[11px] font-semibold text-anthracite/75 text-center">{t(b.label)}</span>
-                                            <span className="font-sans text-[10px] text-anthracite/45">{t('passport.steps_unit', { n: b.count })}</span>
+                                            <b.icon size={26} className={earned ? 'text-gold-dark' : 'text-anthracite/70'} />
+                                            <span className="font-sans text-xs font-semibold text-anthracite/75 text-center">{t(b.label)}</span>
+                                            <span className="font-sans text-xs text-anthracite/70">{t('passport.steps_unit', { n: b.count })}</span>
                                         </div>
                                     )
                                 })}
@@ -197,22 +193,22 @@ export default function PassaportoView({ stamps, loading, onClose }: PassaportoV
                                             <div key={cityName} className="card-raised rounded-2xl p-4">
                                                 <div className="flex items-center justify-between mb-2">
                                                     <div className="flex items-center gap-2">
-                                                        {cfg?.flag ? <span className="text-lg">{cfg.flag}</span> : <MapPin size={18} className="text-gold-dark" />}
-                                                        <span className="font-serif text-base font-bold text-anthracite">{cityName}</span>
+                                                        <MapPin size={18} className="text-gold-dark" />
+                                                        <span className="font-serif text-base font-semibold text-anthracite">{cityName}</span>
                                                         {done && (
                                                             <span className="text-xs bg-gold/15 text-gold-dark font-semibold px-2 py-0.5 rounded-full border border-gold/25">
                                                                 {t('passport.city_complete')}
                                                             </span>
                                                         )}
                                                     </div>
-                                                    <span className="font-sans text-sm font-bold text-anthracite/60">
+                                                    <span className="font-sans text-sm font-semibold text-anthracite/70">
                                                         {t('passport.stamps_count', { n: total > 0 ? `${n}/${total}` : n })}
                                                     </span>
                                                 </div>
                                                 {total > 0 && (
                                                     <div className="w-full h-1.5 bg-anthracite/10 rounded-full overflow-hidden">
                                                         <div
-                                                            className="h-full rounded-full transition-all duration-700"
+                                                            className="h-full rounded-full transition-[color,background-color,border-color,opacity,transform] duration-700"
                                                             style={{
                                                                 width: `${Math.min(pctCity ?? 0, 100)}%`,
                                                                 backgroundColor: cfg?.accentColor ?? '#C9A84C',
@@ -234,7 +230,7 @@ export default function PassaportoView({ stamps, loading, onClose }: PassaportoV
                                     <StampIcon size={40} className="text-gold-dark" />
                                 </div>
                                 <h3 className="font-serif text-xl font-semibold text-anthracite">{t('passport.empty_title')}</h3>
-                                <p className="font-sans text-sm text-anthracite/55 max-w-xs mx-auto leading-relaxed">
+                                <p className="font-sans text-sm text-anthracite/70 max-w-xs mx-auto leading-relaxed">
                                     {t('passport.empty_body')}
                                 </p>
                             </div>
@@ -247,7 +243,7 @@ export default function PassaportoView({ stamps, loading, onClose }: PassaportoV
                                             {/* Month header */}
                                             <div className="flex items-center gap-3 mb-3">
                                                 <div className="h-px flex-1 bg-anthracite/10" />
-                                                <span className="font-sans text-xs font-bold text-anthracite/40 uppercase tracking-widest capitalize">
+                                                <span className="meta-label text-anthracite/70 first-letter:uppercase">
                                                     {month}
                                                 </span>
                                                 <div className="h-px flex-1 bg-anthracite/10" />
@@ -268,12 +264,12 @@ export default function PassaportoView({ stamps, loading, onClose }: PassaportoV
                                                             />
                                                         )}
                                                         <div className="flex-1 min-w-0">
-                                                            <p className="font-serif text-sm font-bold text-anthracite truncate">{stamp.localeName}</p>
-                                                            <p className="font-sans text-xs text-anthracite/50 truncate">{stamp.localeAddress}</p>
+                                                            <p className="font-serif text-sm font-semibold text-anthracite truncate">{stamp.localeName}</p>
+                                                            <p className="font-sans text-xs text-anthracite/70 truncate">{stamp.localeAddress}</p>
                                                             {stamp.localeCity && (
-                                                                <p className="font-sans text-[10px] text-anthracite/40 mt-0.5">{stamp.localeCity}</p>
+                                                                <p className="font-sans text-xs text-anthracite/70 mt-0.5">{stamp.localeCity}</p>
                                                             )}
-                                                            <p className="font-sans text-[11px] text-gold-dark font-semibold mt-1 flex items-center gap-1"><CheckCircle size={13} weight="fill" /> {formatDate(stamp.visitedAt, lang)}</p>
+                                                            <p className="font-sans text-xs text-gold-dark font-semibold mt-1 flex items-center gap-1"><CheckCircle size={13} weight="fill" /> {formatDate(stamp.visitedAt, lang)}</p>
                                                         </div>
                                                     </div>
                                                 ))}

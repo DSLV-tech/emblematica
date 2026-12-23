@@ -50,14 +50,14 @@ export default function LegalView({ initialDoc = 'privacy', onClose }: LegalView
                         <dl className="card-raised rounded-3xl divide-y divide-anthracite/[0.06]">
                             {provider.map(([label, value]) => (
                                 <div key={label} className="flex justify-between gap-4 px-5 py-3.5">
-                                    <dt className="font-sans text-sm text-anthracite/55">{label}</dt>
+                                    <dt className="font-sans text-sm text-anthracite/70">{label}</dt>
                                     <dd className={`font-sans text-sm text-end ${value ? 'text-anthracite font-medium' : 'text-terracotta italic'}`}>
                                         {value ?? t('legal.pending')}
                                     </dd>
                                 </div>
                             ))}
                             <div className="flex justify-between gap-4 px-5 py-3.5">
-                                <dt className="font-sans text-sm text-anthracite/55">{copy.provider.email}</dt>
+                                <dt className="font-sans text-sm text-anthracite/70">{copy.provider.email}</dt>
                                 <dd className="font-sans text-sm text-end min-w-0 break-all">
                                     <a href={`mailto:${LEGAL_ENTITY.email}`} className="text-gold-dark font-medium underline underline-offset-2">{LEGAL_ENTITY.email}</a>
                                 </dd>

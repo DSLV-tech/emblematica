@@ -79,7 +79,7 @@ export default function BlogView({ onClose }: BlogViewProps) {
                             <PencilSimpleLine size={36} className="text-gold-dark" />
                         </div>
                         <h2 className="font-serif text-2xl font-semibold text-anthracite mb-2">{t('blog.empty')}</h2>
-                        <p className="font-sans text-sm text-anthracite/55 max-w-xs">
+                        <p className="font-sans text-sm text-anthracite/70 max-w-xs">
                             {t('blog.empty_body')}
                         </p>
                     </div>
@@ -90,20 +90,20 @@ export default function BlogView({ onClose }: BlogViewProps) {
                             <button
                                 key={post.id}
                                 onClick={() => setSelected(post)}
-                                className="w-full text-left card-raised rounded-3xl overflow-hidden card-raised--press group"
+                                className="w-full text-start card-raised rounded-3xl overflow-hidden card-raised--press group"
                             >
                                 {post.image_url && (
                                     <img
                                         src={post.image_url}
                                         alt={post.title}
-                                        className="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-500"
+                                        className="w-full h-40 object-cover"
                                     />
                                 )}
                                 <div className="p-5">
                                     <h2 className="font-serif text-lg font-semibold text-anthracite mb-1 group-hover:text-gold-dark transition-colors">
                                         {post.title}
                                     </h2>
-                                    <p className="font-sans text-sm text-anthracite/60 leading-relaxed line-clamp-2">
+                                    <p className="font-sans text-sm text-anthracite/70 leading-relaxed line-clamp-2">
                                         {post.content.split('\n')[0]}
                                     </p>
                                     <span className="inline-flex items-center gap-1 mt-3 font-sans text-xs font-semibold text-gold-dark">
