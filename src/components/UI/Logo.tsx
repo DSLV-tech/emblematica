@@ -46,9 +46,10 @@ export default function Logo({ size = 'lg', variant = 'full', dark = false }: Lo
             aria-label="Emblematica"
             style={{ maxWidth: '100%', height: 'auto' }}
         >
-            <svg x={(width - s.symbol) / 2} width={s.symbol} height={s.symbol} viewBox="0 0 100 100">
+            {/* Un <g>, non un <svg> annidato: le regole CSS di chi lo ospita (svg { width: auto }) lo sposterebbero */}
+            <g transform={`translate(${(width - s.symbol) / 2} 0) scale(${s.symbol / 100})`}>
                 <Mark dark={dark} />
-            </svg>
+            </g>
             {/* La spaziatura segue anche l'ultima lettera: mezzo passo per ricentrare */}
             <text {...serif} x={(width + tracking) / 2} y={nameY} fontWeight="600" fontSize={s.name} letterSpacing={tracking} fill={dark ? CREAM : '#1F1F23'}>
                 EMBLEMATICA
